@@ -1,24 +1,24 @@
-"""Run a synthetic service-event ledger example."""
+"""List or verify a persisted telecom ledger."""
 
-import gc
-import os
-from tempfile import mkstemp
+import argparse
+import json
 
 from . import EcoTelecomEventLedgerStore
 
 
 def main() -> None:
-    descriptor, database = mkstemp(suffix=".sqlite")
-    os.close(descriptor)
-    try:
-        store = EcoTelecomEventLedgerStore(database)
-        record = store.append({"kind": "service-event", "status": "active"})
-        print(record)
-        print(f"verified={store.verify()}")
-    finally:
-        gc.collect()
-        if os.path.exists(database):
-            os.unlink(database)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--database", default="network-events.sqlite3")
+    parser.add_argument("command", choices=("list", "verify"), nargs="?", default="list")
+    args = parser.parse_args()
+    ledger = EcoTelecomEventLedgerStore(args.database)
+    if args.command == "verify":
+        valid = ledger.verify()
+        print(f"verified={str(valid).lower()}")
+        if not valid:
+            raise SystemExit(1)
+        return
+    print(json.dumps([record.as_dict() for record in ledger.records()], indent=2))
 
 
 if __name__ == "__main__":
