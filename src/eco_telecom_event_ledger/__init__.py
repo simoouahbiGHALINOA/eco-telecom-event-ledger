@@ -64,6 +64,10 @@ def _timestamp(event: dict[str, Any], field: str, *, optional: bool = False) -> 
     return parsed.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
+def _moment(value: str) -> datetime:
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
 def _details(value: Any) -> dict[str, Any]:
     if value is None:
         return {}
@@ -138,9 +142,9 @@ def _validate_event(event: dict[str, Any]) -> dict[str, Any]:
             raise LedgerValidationError("in_progress changes require started_at")
         if status in {"completed", "rolled_back"} and completed_at is None:
             raise LedgerValidationError(f"{status} changes require completed_at")
-        if started_at is not None and started_at < scheduled_at:
+        if started_at is not None and _moment(started_at) < _moment(scheduled_at):
             raise LedgerValidationError("started_at cannot precede scheduled_at")
-        if completed_at is not None and completed_at < (started_at or scheduled_at):
+        if completed_at is not None and _moment(completed_at) < _moment(started_at or scheduled_at):
             raise LedgerValidationError("completed_at cannot precede the change start")
         normalized: dict[str, Any] = {
             "kind": "network_change",
