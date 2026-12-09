@@ -59,6 +59,15 @@ class StoreTests(unittest.TestCase):
                 scheduled_at="2026-04-03T09:00:00Z",
                 status="completed",
             )
+        with self.assertRaises(LedgerValidationError):
+            self.store.append_network_change(
+                change_id="change-2",
+                network_element="router-7",
+                change_type="upgrade",
+                scheduled_at="2026-04-03T09:00:00.500000Z",
+                status="in_progress",
+                started_at="2026-04-03T09:00:00Z",
+            )
         self.assertEqual(self.store.records(), [])
 
     def test_rows_are_append_only(self) -> None:
