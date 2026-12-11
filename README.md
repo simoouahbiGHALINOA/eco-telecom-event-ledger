@@ -1,64 +1,55 @@
-# ECO Telecom Event Ledger
+<div align="center">
 
-An offline-first Python service for recording telecom network events and planned changes in an append-only, verifiable SQLite ledger.
+# eco-telecom-event-ledger
 
-## Features
+**ECO-SYS | Telecom Event Ledger**
 
-- Separate validated APIs for network alarms/maintenance events and change lifecycle records.
-- Timezone-aware timestamps normalized to UTC, enumerated severities/event types, and lifecycle consistency checks.
-- Deterministic JSON payloads and a SHA-256 integrity chain linking every record to its predecessor.
-- SQLite append-only triggers, ordered retrieval, and complete ledger verification.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/simoouahbiGHALINOA/eco-telecom-event-ledger/blob/main/LICENSE)
+[![Technology: Python](https://img.shields.io/badge/Technology-Python-informational.svg)](https://github.com/simoouahbiGHALINOA/eco-telecom-event-ledger)
 
-## Quick start
+</div>
 
-```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install -e ".[dev]"
-```
+---
 
-```python
-from eco_telecom_event_ledger import EcoTelecomEventLedgerStore
+## Overview
 
-ledger = EcoTelecomEventLedgerStore("network-events.sqlite3")
-ledger.append_network_event(
-    event_id="alarm-302",
-    network_element="edge-router-7",
-    occurred_at="2026-04-03T08:00:00+02:00",
-    event_type="outage",
-    severity="critical",
-    details={"interface": "uplink-1"},
-)
-ledger.append_network_change(
-    change_id="change-88",
-    network_element="edge-router-7",
-    change_type="firmware_upgrade",
-    scheduled_at="2026-04-03T09:00:00Z",
-    status="completed",
-    started_at="2026-04-03T09:05:00Z",
-    completed_at="2026-04-03T09:30:00Z",
-    approved_by="operator-2",
-)
-assert ledger.verify()
-```
+**eco-telecom-event-ledger** is the ECO-SYS project for event history and traceability. It is maintained as
+an independent repository, with its own source, project identity, and release
+history. This README describes this repository specifically; it does not
+replace its project or claim features that are not implemented here.
 
-Inspect or verify an existing ledger:
+## Project layout
+
+- src/ - application or library source.
+- public/ - static assets, when used by this project.
+- .github/workflows/ - repository automation and CI.
+- LICENSE - the license terms applying to this repository.
+
+## Development
+
+The primary implementation technology is **Python**.
 
 ```powershell
-python -m eco_telecom_event_ledger --database network-events.sqlite3 list
-python -m eco_telecom_event_ledger --database network-events.sqlite3 verify
+python -m pytest
 ```
 
-## Validation
+Run the project-specific CI workflow before publishing changes. Add required
+credentials only through the host's secret manager; do not commit secrets.
 
-```powershell
-ruff check .
-python -m unittest discover -s tests -v
-python -m compileall -q src tests
-python -m pip wheel --no-deps --no-build-isolation . -w dist
-```
+## ECO-SYS integration
 
-See [architecture](docs/architecture.md) and the [project site](https://simoouahbighalinoa.github.io/eco-telecom-event-ledger/).
+This project is maintained as part of the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem).
 
-## Scope
+## License
 
-This package records supplied events; it does not poll network equipment or orchestrate changes. Protect the SQLite file with appropriate filesystem access controls. The chain detects edits but does not replace signed identities, a trusted clock, or external backups.
+This repository's license is documented in [MIT](https://github.com/simoouahbiGHALINOA/eco-telecom-event-ledger/blob/main/LICENSE).
+See the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem)
+for related projects and shared tooling.
+
+---
+
+<div align="center">
+
+[Repository](https://github.com/simoouahbiGHALINOA/eco-telecom-event-ledger) | [README](https://github.com/simoouahbiGHALINOA/eco-telecom-event-ledger#readme) | [License](https://github.com/simoouahbiGHALINOA/eco-telecom-event-ledger/blob/main/LICENSE)
+
+</div>
