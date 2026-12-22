@@ -75,3 +75,15 @@ for related projects and shared tooling.
 [Repository](https://github.com/simoouahbiGHALINOA/eco-telecom-event-ledger) | [README](https://github.com/simoouahbiGHALINOA/eco-telecom-event-ledger#readme) | [License](https://github.com/simoouahbiGHALINOA/eco-telecom-event-ledger/blob/main/LICENSE)
 
 </div>
+
+<!-- ECO-SYS PROFILE START -->
+## 🌿 Telecom Event Ledger
+
+**About 🧭:** Append-only Python and SQLite ledger for validated 📜 telecom network events and changes. | ECO-SYS
+
+📒 **Website:** [https://simoouahbighalinoa.github.io/eco-telecom-event-ledger/](https://simoouahbighalinoa.github.io/eco-telecom-event-ledger/)
+
+**Contribute 🧰:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests. 🥦
+
+🦖 **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
+<!-- ECO-SYS PROFILE END -->
