@@ -1,10 +1,9 @@
-from contextlib import closing
 import sqlite3
 import unittest
+from contextlib import closing
 from pathlib import Path
 
 from eco_telecom_event_ledger import EcoTelecomEventLedgerStore, LedgerValidationError
-
 
 DATABASE = Path(__file__).with_name(".telecom-test.sqlite3")
 
@@ -78,9 +77,11 @@ class StoreTests(unittest.TestCase):
             event_type="alarm",
             severity="high",
         )
-        with self.assertRaises(sqlite3.IntegrityError):
-            with closing(sqlite3.connect(DATABASE)) as connection:
-                connection.execute("UPDATE events SET digest = 'forged' WHERE sequence = 1")
+        with (
+            self.assertRaises(sqlite3.IntegrityError),
+            closing(sqlite3.connect(DATABASE)) as connection,
+        ):
+            connection.execute("UPDATE events SET digest = 'forged' WHERE sequence = 1")
 
     def test_verification_detects_chain_tampering(self) -> None:
         self.store.append_network_event(
@@ -97,10 +98,9 @@ class StoreTests(unittest.TestCase):
             event_type="performance",
             severity="medium",
         )
-        with closing(sqlite3.connect(DATABASE)) as connection:
-            with connection:
-                connection.execute("DROP TRIGGER events_no_update")
-                connection.execute("UPDATE events SET payload = '{}' WHERE sequence = 1")
+        with closing(sqlite3.connect(DATABASE)) as connection, connection:
+            connection.execute("DROP TRIGGER events_no_update")
+            connection.execute("UPDATE events SET payload = '{}' WHERE sequence = 1")
         self.assertFalse(self.store.verify())
 
 
